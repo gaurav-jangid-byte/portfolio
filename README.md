@@ -8,6 +8,21 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and modern web sta
 
 ## 🌟 Features & Highlights
 
+- **Minimalist World Chronometer & Solar Clock (Live Creative Product)**:
+  - Exact implementation of the Swiss minimalist digital timepiece requested in 3 distinct modes:
+    - ⚪ **White Mode**: Warm porcelain canvas (`#ebecee`), stark obsidian typography (`#0a0a0a`), pure white secondary pills.
+    - 🔘 **Grey Mode**: Matte industrial slate titanium (`#404552`), crisp monochrome typography, tactile grey pills.
+    - ⚫ **Black Mode**: Deep OLED pitch black (`#000000`), bone-white typography, stealth glass controls.
+  - **Live Dynamic Hours & Stacked Minutes**: Huge bold numbers with tight tracking.
+  - **Vertical Mechanical Rolling Seconds Drum**: Triple-number vertical roller drum (`(sec - 1)`, `sec`, `(sec + 1)`) with smooth rolling animation and top/bottom opacity fade.
+  - **12h / 24h Interactive Toggle Capsule**: Instant format conversion with smooth sliding indicator.
+  - **Astronomical Solar & Daylight Engine**: Accurately computes sunrise, sunset, total daylight hours (`Sun ☀️: 10h 06m`), and solar progress arc for any city.
+  - **Interactive Global City Selector (Search 🔍 Tab)**: Multi-line city typography with 1-click modal search across world hubs (Los Angeles, Jaipur, Tokyo, London, New York, Zurich, Dubai, Sydney, Paris, Singapore).
+  - **World Clock Matrix (Globe 🌐 Tab)**: Simultaneous side-by-side time comparison across global financial & tech hubs with day/night indicators and time differences.
+  - **Focus Timer & Stopwatch Mode (Center ⏱️ Tab / Logo)**: Minimalist Pomodoro focus timer (15m, 25m, 50m) and precision centisecond lap stopwatch.
+  - **Zero-Latency Web Audio Synthesizer**: Optional mechanical chronometer tick and haptic click sound using the Web Audio API.
+  - **Device Frame vs Full-Screen Immersive View**: Toggle between a photorealistic mobile chassis and a full-viewport ambient clock display.
+
 - **Awwwards-Inspired Visual Design System**:
   - Deep obsidian / charcoal backdrop (`#090a0f`) with refined off-white typography and electric indigo/cyan accents.
   - Generous whitespace, clean card borders (`border-white/[0.08]`), and ambient lighting.
