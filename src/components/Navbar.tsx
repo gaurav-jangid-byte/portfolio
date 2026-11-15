@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowUpRight, FileText } from 'lucide-react';
+import { Menu, X, ArrowUpRight, FileText, Clock } from 'lucide-react';
 
 interface NavbarProps {
   onOpenResume: () => void;
+  onOpenClock?: () => void;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -117,7 +118,17 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3">
+          <div className="hidden md:flex items-center gap-2.5">
+            {onOpenClock && (
+              <button
+                type="button"
+                onClick={onOpenClock}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 px-3.5 py-2 text-xs font-semibold text-indigo-300 border border-indigo-500/30 transition-colors shadow-sm"
+              >
+                <Clock className="h-3.5 w-3.5 text-indigo-400" />
+                <span>Clock UI</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenResume}
@@ -188,6 +199,19 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume }) => {
             ))}
           </div>
           <div className="pt-2 flex flex-col gap-2">
+            {onOpenClock && (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onOpenClock();
+                }}
+                className="w-full rounded-xl bg-indigo-600/20 text-indigo-300 border border-indigo-500/40 p-3 text-center text-xs font-semibold flex items-center justify-center gap-2"
+              >
+                <Clock className="h-4 w-4" />
+                <span>Open Minimal Clock UI (3 Modes)</span>
+              </button>
+            )}
             <button
               type="button"
               onClick={() => {
