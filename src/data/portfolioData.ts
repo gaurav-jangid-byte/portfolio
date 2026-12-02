@@ -15,9 +15,9 @@ export const PERSONAL_INFO = {
   },
   location: 'Jaipur, Rajasthan, India',
   availability: 'Open to Entry-Level Opportunities',
-  email: 'gaurav.jangid.dev@gmail.com', // Replace with verified address when preferred
+  email: 'gauravjd0226@gmail.com',
   linkedin: 'https://www.linkedin.com/in/gaurav-jangid-52b918411',
-  github: 'https://github.com/gauravjangid', // Replace or update with actual profile
+  github: 'https://github.com/gaurav-jangid-byte',
   bio: [
     'I am a 7th-semester Computer Science Engineering student based in Jaipur, Rajasthan, driven by the thrill of turning concepts into working software.',
     'My journey is defined by hands-on building: from developing native Android applications with Kotlin and Jetpack Compose, to crafting responsive web applications with PHP, SQL, and modern JavaScript, to augmenting development efficiency with generative AI tools.',
@@ -26,7 +26,7 @@ export const PERSONAL_INFO = {
   ],
   stats: [
     { label: 'Academic Standing', value: '7th Sem', detail: 'B.Tech CSE' },
-    { label: 'Featured Projects', value: '5', detail: 'Native & Web Apps' },
+    { label: 'Featured Projects', value: '7', detail: 'Native, Flutter & Web' },
     { label: 'Primary Domains', value: 'Android & Web', detail: 'Full-stack & Native' },
     { label: 'Based In', value: 'Jaipur, IN', detail: 'Rajasthan, India' },
   ],
@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
       'Deepened practical understanding of backend authorization guards and relational database normalisation.',
     ],
     mockUiType: 'fleetmgr',
-    githubUrl: 'https://github.com/gauravjangid/fleetmgr',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/fleetmgr',
   },
   {
     id: 'copivo',
@@ -119,7 +119,7 @@ export const PROJECTS: Project[] = [
       'Explored community-first UX patterns that prioritize quick direct communication over complex checkout funnels.',
     ],
     mockUiType: 'copivo',
-    githubUrl: 'https://github.com/gauravjangid/copivo',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/copivo',
   },
   {
     id: 'airmouse',
@@ -151,7 +151,7 @@ export const PROJECTS: Project[] = [
       'Discovered the power of Kotlin Coroutines for asynchronous socket event streaming without UI frame drops.',
     ],
     mockUiType: 'airmouse',
-    githubUrl: 'https://github.com/gauravjangid/airmouse',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/airmouse',
   },
   {
     id: 'gx1',
@@ -184,7 +184,7 @@ export const PROJECTS: Project[] = [
       'Studied secure temporary file storage lifecycle on mobile devices to protect user privacy.',
     ],
     mockUiType: 'gx1',
-    githubUrl: 'https://github.com/gauravjangid/gx1',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/gx1',
   },
   {
     id: 'jobagent',
@@ -217,7 +217,73 @@ export const PROJECTS: Project[] = [
       'Deepened skills in building asynchronous Python backends using FastAPI and Pydantic validation.',
     ],
     mockUiType: 'jobagent',
-    githubUrl: 'https://github.com/gauravjangid/ai-job-agent',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/ai-job-agent',
+  },
+  {
+    id: 'chronos',
+    title: 'Swiss World Chronometer',
+    subtitle: 'Minimalist Multi-Timezone & Solar Astronomical Clock',
+    category: 'web',
+    status: 'Completed',
+    summary:
+      'A high-precision minimalist world chronometer featuring Swiss editorial typography, real-time rolling seconds drum, astronomical daylight computation, and tri-mode visual themes.',
+    description:
+      'Designed to explore ultra-minimalist industrial design and precision frontend architecture. Features a rolling mechanical seconds drum, 12h/24h dual formats, astronomical solar calculator with daylight duration, interactive city selector covering global timezones, and tactile Web Audio ticking synthesized in real time.',
+    techStack: ['React 19', 'TypeScript', 'Tailwind CSS v4', 'Web Audio API', 'Astronomy Algorithms', 'Vite'],
+    features: [
+      'Tri-Mode Design System: Clean White, Studio Grey, and Precision Black minimalist palettes',
+      'Continuous mechanical rolling seconds drum animation synced to system millisecond ticks',
+      'Real-time Astronomical Solar Calculator computing precise sunrise, sunset, and daylight hours per latitude',
+      'Tactile Web Audio mechanical tick synthesizer producing genuine escapement acoustics',
+      'Searchable global cities matrix with live UTC offset resolution and timezone conversion',
+      'Responsive floating navigation pill inspired by Braun and Dieter Rams industrial aesthetics',
+    ],
+    architecture: {
+      frontend: 'React 19 with TypeScript, customized SVG geometry, and CSS scroll-driven kinematics',
+      backend: 'Client-side astronomical ephemeris formulas & Web Audio OscillatorNode synthesis',
+      connectivity: 'Self-contained zero-latency offline engine with instant local calculation',
+    },
+    challengesAndLearnings: [
+      'Derived astronomical equations for solar declination and hour angles to calculate daylight duration without external API calls.',
+      'Constructed a zero-drift Web Audio escapement click with bandpass filters and exponential decay envelopes.',
+      'Balanced typographic hierarchy and negative space in adherence to International Typographic Style (Swiss Style).',
+    ],
+    mockUiType: 'chronos',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/portfolio',
+    liveUrl: '#chronos-clock',
+  },
+  {
+    id: 'gym',
+    title: 'AuraGym Club Manager',
+    subtitle: 'Dual-Role Mobile Gym & Member Management System',
+    category: 'android',
+    status: 'Completed',
+    summary:
+      'A dual-role (Owner & Member) fitness club management app built with Flutter and Firebase, featuring offline persistence, automated WhatsApp dues reminders, and role-based security.',
+    description:
+      'Engineered to solve administrative friction for fitness club owners and provide members with a transparent digital pass. Gym owners monitor real-time dues, generate unique 6-character Gym Codes, and dispatch automated WhatsApp fee reminders in one tap. Members access digital check-ins, remaining days counters, and announcements.',
+    techStack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Provider', 'WhatsApp URL Scheme', 'Material Design 3'],
+    features: [
+      'Dual Role Architecture: Separate owner operations hub and member view inside one unified app',
+      'One-Tap WhatsApp Dues Reminder pre-populating personalized member dues messages',
+      'Firestore Offline-First Persistence allowing full offline operation and automatic cloud synchronization',
+      'Daily Revenue & Metric Highlight Cards with color-coded membership status indicators (Active, Expired, Unpaid)',
+      'PIN-authenticated member login with phone numbers without requiring SMS OTP overhead',
+      'CSV membership export and system-wide gym invite link generation with native share sheet',
+    ],
+    architecture: {
+      frontend: 'Flutter with Provider state management, Space Grotesk typography, and floating pill navigation',
+      backend: 'Firebase Auth & Cloud Firestore with strict role-based collection security rules',
+      database: 'Firestore multi-tenant schema with gyms, members, payments, and announcements collections',
+      connectivity: 'Cloud Firestore real-time listeners with local cache persistence',
+    },
+    challengesAndLearnings: [
+      'Implemented custom role-based routing and Firestore security rules to strictly isolate member data access.',
+      'Configured offline cache sync to guarantee zero data loss during unstable gym Wi-Fi/cellular conditions.',
+      'Refined the UI around high-contrast typography and a prominent black highlight card pattern.',
+    ],
+    mockUiType: 'gym',
+    githubUrl: 'https://github.com/gaurav-jangid-byte/gym-management-app',
   },
 ];
 

@@ -20,7 +20,7 @@ export interface Project {
     aiEngine?: string;
   };
   challengesAndLearnings: string[];
-  mockUiType: 'fleetmgr' | 'copivo' | 'airmouse' | 'gx1' | 'jobagent';
+  mockUiType: 'fleetmgr' | 'copivo' | 'airmouse' | 'gx1' | 'jobagent' | 'chronos' | 'gym';
   githubUrl?: string; // Optional real link or placeholder
   liveUrl?: string;
 }

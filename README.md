@@ -1,5 +1,19 @@
 # Gaurav Jangid — Personal Developer Portfolio
 
+<div align="center">
+  <a href="https://gaurav-jangid-byte.github.io/portfolio/">
+    <img src="https://img.shields.io/badge/🌐_Live_Deployment-gaurav--jangid--byte.github.io%2Fportfolio-6366f1?style=for-the-badge&logoColor=white" alt="Live Demo" />
+  </a>
+  <a href="https://github.com/gaurav-jangid-byte">
+    <img src="https://img.shields.io/badge/GitHub-gaurav--jangid--byte-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Profile" />
+  </a>
+  <a href="https://www.linkedin.com/in/gaurav-jangid-52b918411">
+    <img src="https://img.shields.io/badge/LinkedIn-Gaurav_Jangid-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+</div>
+
+<br />
+
 A production-quality personal developer portfolio engineered for **Gaurav Jangid**, Computer Science Engineering student (7th Semester) and aspiring Software / Application Developer based in Jaipur, Rajasthan, India.
 
 Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and modern web standards.
@@ -40,12 +54,14 @@ Built with **React 19**, **TypeScript**, **Tailwind CSS v4**, and modern web sta
   - Real profile photo of Gaurav Jangid in an illuminated frame.
   - Authentic narrative highlighting 7th-semester CSE background, hands-on builder mindset, and eagerness for entry-level engineering roles.
   - Interactive developer config terminal snippet.
-- **5 Featured Project Showcases**:
-  1. **FleetMgr** — Fleet & Logistics Management Software (*Prototype*)
-  2. **Copivo** — Connected Customer & Local Business Platform (*Concept*)
-  3. **AirMouse** — Smartphone as a Low-Latency Wireless Mouse & Trackpad (*In Progress*)
-  4. **GX1** — Smart On-Demand Printing Application (*Concept*)
-  5. **AI-Powered Job Agent** — Intelligent Career Assistant & Application Pipeline (*In Progress*)
+- **7 Featured Project Showcases**:
+  1. **Minimalist Swiss World Chronometer** — Multi-Timezone & Solar Astronomical Clock (*Completed*)
+  2. **AuraGym Club Manager** — Dual-Role Mobile Gym & Member Management System (*Completed*)
+  3. **FleetMgr** — Fleet & Logistics Management Software (*Prototype*)
+  4. **Copivo** — Connected Customer & Local Business Platform (*Concept*)
+  5. **AirMouse** — Smartphone as a Low-Latency Wireless Mouse & Trackpad (*In Progress*)
+  6. **GX1** — Smart On-Demand Printing Application (*Concept*)
+  7. **AI-Powered Job Agent** — Intelligent Career Assistant & Application Pipeline (*In Progress*)
   - Each project includes a custom interactive UI mockup simulating the actual product interface, tech stack badges, key highlights, and an in-depth modal case study.
 - **Modern Web Standards Compliance**:
   - Native `<dialog closedby="any">` for modals with backdrop light-dismiss fallback.
@@ -154,9 +170,17 @@ Or connect the repository on [Netlify](https://netlify.com) with:
 - Build command: `npm run build`
 - Publish directory: `dist`
 
-### Deploy to GitHub Pages
-1. In `vite.config.ts`, set `base: '/portfolio/'` (matching your repo name).
-2. Run `npm run build` and deploy the `dist/` directory via the `gh-pages` branch or GitHub Actions.
+### Deploy to GitHub Pages (Automated via GitHub Actions)
+1. Push this repository to GitHub:
+   ```bash
+   git remote add origin https://github.com/gaurav-jangid-byte/portfolio.git
+   git branch -M main
+   git push -u origin main
+   ```
+2. In your GitHub repository, navigate to **Settings > Pages**.
+3. Under **Build and deployment > Source**, select **GitHub Actions**.
+4. The workflow at `.github/workflows/deploy.yml` will automatically build and publish your portfolio at:
+   `https://gaurav-jangid-byte.github.io/portfolio/`
 
 ---
 
