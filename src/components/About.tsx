@@ -42,7 +42,7 @@ export const About: React.FC = () => {
             <SpotlightCard enableTilt={true} className="p-4 sm:p-5">
               <div className="relative aspect-square w-full rounded-xl overflow-hidden bg-slate-900 border border-white/10 group">
                 <img
-                  src="/gaurav-jangid.png"
+                  src="./gaurav-jangid.png"
                   alt="Gaurav Jangid — Software Developer"
                   loading="lazy"
                   className="w-full h-full object-cover object-top filter grayscale contrast-105 group-hover:grayscale-0 transition-all duration-500 group-hover:scale-105"

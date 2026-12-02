@@ -62,7 +62,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           {/* Logo / Monogram */}
           <a
             href="#home"
@@ -70,9 +70,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
               e.preventDefault();
               scrollTo('#home');
             }}
-            className="group flex items-center gap-3 focus-visible:outline-indigo-500"
+            className="group flex shrink-0 items-center gap-3 whitespace-nowrap focus-visible:outline-indigo-500"
           >
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 via-slate-900 to-indigo-950 border border-indigo-500/30 font-bold text-white shadow-inner group-hover:border-indigo-400 group-hover:shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all">
+            <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500/20 via-slate-900 to-indigo-950 border border-indigo-500/30 font-bold text-white shadow-inner group-hover:border-indigo-400 group-hover:shadow-[0_0_15px_rgba(99,102,241,0.3)] transition-all">
               <span className="font-mono text-sm tracking-tighter text-indigo-300">GJ</span>
               <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
@@ -88,7 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
           </a>
 
           {/* Availability Pill — Desktop */}
-          <div className="hidden xl:flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 border border-emerald-500/20 text-xs font-medium text-emerald-400">
+          <div className="hidden xl:flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-emerald-500/10 px-3 py-1 border border-emerald-500/20 text-xs font-medium text-emerald-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
@@ -97,7 +97,10 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
           </div>
 
           {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1 rounded-full bg-white/[0.03] p-1.5 border border-white/[0.08] backdrop-blur-md">
+          <nav
+            aria-label="Primary"
+            className="hidden lg:flex shrink-0 items-center gap-1 rounded-full bg-white/[0.03] p-1.5 border border-white/[0.08] backdrop-blur-md"
+          >
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.substring(1);
               return (
@@ -106,7 +109,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
                   type="button"
                   aria-current={isActive ? 'page' : undefined}
                   onClick={() => scrollTo(link.href)}
-                  className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
+                  className={`relative whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ${
                     isActive
                       ? 'text-white bg-indigo-600/30 border border-indigo-500/40 shadow-[0_0_12px_rgba(99,102,241,0.25)]'
                       : 'text-slate-400 hover:text-slate-100 hover:bg-white/5'
@@ -119,12 +122,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
           </nav>
 
           {/* Desktop Actions */}
-          <div className="hidden md:flex items-center gap-2.5">
+          <div className="hidden lg:flex shrink-0 items-center gap-2 whitespace-nowrap">
             {onOpenClock && (
               <button
                 type="button"
                 onClick={onOpenClock}
-                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 px-3.5 py-2 text-xs font-semibold text-indigo-300 border border-indigo-500/30 transition-colors shadow-sm"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 px-3 py-2 text-xs font-semibold text-indigo-300 border border-indigo-500/30 transition-colors shadow-sm"
               >
                 <Clock className="h-3.5 w-3.5 text-indigo-400" />
                 <span>Clock UI</span>
@@ -133,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
             <button
               type="button"
               onClick={onOpenResume}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 px-3.5 py-2 text-xs font-semibold text-slate-200 border border-white/10 transition-colors shadow-sm"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-white/5 hover:bg-white/10 px-3 py-2 text-xs font-semibold text-slate-200 border border-white/10 transition-colors shadow-sm"
             >
               <FileText className="h-3.5 w-3.5 text-indigo-400" />
               <span>Resume</span>
@@ -144,15 +147,15 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
                 e.preventDefault();
                 scrollTo('#contact');
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 px-4 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-indigo-500 hover:from-indigo-500 hover:to-indigo-400 px-3.5 py-2 text-xs font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               <span>Let's Talk</span>
               <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </div>
 
-          {/* Mobile Menu Button */}
-          <div className="flex md:hidden items-center gap-2">
+          {/* Mobile / Tablet Menu Button */}
+          <div className="flex lg:hidden items-center gap-2">
             {onOpenClock && (
               <button
                 type="button"
@@ -183,9 +186,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
         </div>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile / Tablet Menu Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-white/10 bg-[#090b12]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-3">
+        <div className="lg:hidden border-b border-white/10 bg-[#090b12]/95 backdrop-blur-2xl px-4 pt-3 pb-6 space-y-3">
           <div className="flex items-center justify-between pb-2 border-b border-white/10">
             <span className="text-xs text-slate-400">Navigation</span>
             <div className="flex items-center gap-1.5 text-[11px] text-emerald-400">
