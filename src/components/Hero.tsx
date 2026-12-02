@@ -25,7 +25,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenResume }) => {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center pt-24 pb-16 overflow-hidden"
+      className="relative min-h-screen flex items-center justify-center pt-28 sm:pt-32 pb-16 overflow-hidden"
     >
       {/* Background Interactive Mesh Canvas */}
       <HeroCanvas />

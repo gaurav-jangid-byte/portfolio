@@ -237,7 +237,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, onClose }) 
             </div>
             <div className="flex items-center gap-2 shrink-0">
               <a
-                href={project.githubUrl || 'https://github.com/gauravjangid'}
+                href={project.githubUrl || 'https://github.com/gaurav-jangid-byte'}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-lg bg-white/10 px-3.5 py-2 text-xs font-medium text-white hover:bg-white/20 transition-colors"

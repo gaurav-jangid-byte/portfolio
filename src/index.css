@@ -21,6 +21,11 @@
     background-color: var(--bg-primary);
   }
 
+  section[id],
+  :target {
+    scroll-margin-top: 5.5rem;
+  }
+
   body {
     background-color: var(--bg-primary);
     color: #f1f5f9;

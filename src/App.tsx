@@ -12,21 +12,20 @@ import { ProjectModal } from './components/ProjectModal';
 import { ResumeModal } from './components/ResumeModal';
 import { MinimalClockUI } from './components/clock/MinimalClockUI';
 import type { Project } from './types';
-import { Clock, Briefcase } from 'lucide-react';
+import { Clock } from 'lucide-react';
 
 export const App: React.FC = () => {
-  // viewMode defaults to 'clock' per user request to see the sample UI in 3 modes
-  const [viewMode, setViewMode] = useState<'clock' | 'portfolio'>('clock');
+  const [viewMode, setViewMode] = useState<'clock' | 'portfolio'>('portfolio');
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [isResumeOpen, setIsResumeOpen] = useState<boolean>(false);
 
   // Sync with URL hash if provided
   useEffect(() => {
     const handleHash = () => {
-      if (window.location.hash === '#portfolio') {
-        setViewMode('portfolio');
-      } else if (window.location.hash === '#clock') {
+      if (window.location.hash === '#clock' || window.location.hash === '#chronos-clock') {
         setViewMode('clock');
+      } else if (window.location.hash === '#portfolio') {
+        setViewMode('portfolio');
       }
     };
 
@@ -37,48 +36,16 @@ export const App: React.FC = () => {
 
   const switchView = (mode: 'clock' | 'portfolio') => {
     setViewMode(mode);
-    window.location.hash = mode;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (mode === 'clock') {
+      window.location.hash = 'clock';
+    } else if (window.location.hash === '#clock' || window.location.hash === '#chronos-clock') {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
   };
 
   return (
     <div className="relative min-h-screen">
-      {/* Top Experience Switcher Banner */}
-      <div className="sticky top-0 z-50 bg-[#090b12]/95 backdrop-blur-xl border-b border-white/10 px-4 py-2 flex items-center justify-between text-xs">
-        <div className="flex items-center gap-2">
-          <span className="flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span className="font-semibold text-slate-200">Gaurav Jangid &middot; Interactive Products</span>
-        </div>
-
-        {/* View Switcher Capsule */}
-        <div className="inline-flex items-center rounded-full bg-white/10 p-0.5 border border-white/10">
-          <button
-            type="button"
-            onClick={() => switchView('clock')}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
-              viewMode === 'clock'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Clock className="h-3.5 w-3.5" />
-            <span>Clock UI (White / Grey / Black)</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => switchView('portfolio')}
-            className={`flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold transition-all ${
-              viewMode === 'portfolio'
-                ? 'bg-indigo-600 text-white shadow-md'
-                : 'text-slate-400 hover:text-white'
-            }`}
-          >
-            <Briefcase className="h-3.5 w-3.5" />
-            <span>Developer Portfolio</span>
-          </button>
-        </div>
-      </div>
-
       {viewMode === 'clock' ? (
         /* MINIMAL CLOCK UI (In 3 Modes: White, Grey, Black) */
         <MinimalClockUI onBackToPortfolio={() => switchView('portfolio')} />

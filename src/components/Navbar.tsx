@@ -104,6 +104,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
                 <button
                   key={link.label}
                   type="button"
+                  aria-current={isActive ? 'page' : undefined}
                   onClick={() => scrollTo(link.href)}
                   className={`relative rounded-full px-4 py-1.5 text-xs font-medium transition-all ${
                     isActive
@@ -152,6 +153,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenResume, onOpenClock }) => 
 
           {/* Mobile Menu Button */}
           <div className="flex md:hidden items-center gap-2">
+            {onOpenClock && (
+              <button
+                type="button"
+                onClick={onOpenClock}
+                className="rounded-lg bg-indigo-500/15 p-2 text-indigo-300 border border-indigo-500/30"
+                aria-label="Open Clock UI"
+              >
+                <Clock className="h-4 w-4 text-indigo-400" />
+              </button>
+            )}
             <button
               type="button"
               onClick={onOpenResume}

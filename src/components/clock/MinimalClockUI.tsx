@@ -123,7 +123,8 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
   // Theme styling definitions
   const themeStyles = {
     white: {
-      wrapperBg: 'bg-[#e5e7eb]',
+      wrapperBg: 'bg-[#e5e7eb] text-[#0a0a0a]',
+      headerControlBg: 'bg-black/10 hover:bg-black/15 text-[#0a0a0a] border-black/10',
       phoneBg: 'bg-[#ebecee]',
       phoneBorder: 'border-neutral-300/80 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.2)]',
       primaryText: 'text-[#0a0a0a]',
@@ -137,7 +138,8 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
       bannerBadge: 'bg-black/5 text-black border-black/10',
     },
     grey: {
-      wrapperBg: 'bg-[#252830]',
+      wrapperBg: 'bg-[#252830] text-slate-100',
+      headerControlBg: 'bg-white/10 hover:bg-white/20 text-slate-100 border-white/15',
       phoneBg: 'bg-[#404552]',
       phoneBorder: 'border-slate-600/70 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.5)]',
       primaryText: 'text-[#ffffff]',
@@ -151,7 +153,8 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
       bannerBadge: 'bg-white/10 text-white border-white/10',
     },
     black: {
-      wrapperBg: 'bg-[#050608]',
+      wrapperBg: 'bg-[#050608] text-slate-100',
+      headerControlBg: 'bg-white/10 hover:bg-white/20 text-slate-100 border-white/15',
       phoneBg: 'bg-[#000000]',
       phoneBorder: 'border-white/15 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.9)] ring-1 ring-white/10',
       primaryText: 'text-[#ffffff]',
@@ -180,7 +183,7 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
             <button
               type="button"
               onClick={onBackToPortfolio}
-              className="inline-flex items-center gap-1.5 rounded-full bg-black/10 dark:bg-white/10 px-3 py-1.5 text-xs font-semibold backdrop-blur-md hover:bg-black/20 dark:hover:bg-white/20 transition-all active:scale-95"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold backdrop-blur-md transition-all active:scale-95 ${currentStyle.headerControlBg}`}
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Portfolio</span>
@@ -194,7 +197,7 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
         </div>
 
         {/* Center: 3 Color Modes Switcher (White, Grey, Black) */}
-        <div className="flex items-center gap-1 rounded-full bg-black/10 dark:bg-white/10 p-1 backdrop-blur-md border border-white/10 shadow-sm">
+        <div className={`flex items-center gap-1 rounded-full p-1 backdrop-blur-md border shadow-sm ${currentStyle.headerControlBg}`}>
           <button
             type="button"
             onClick={() => setTheme('white')}
@@ -242,7 +245,8 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
             type="button"
             onClick={toggleSound}
             title={isMuted ? 'Unmute Mechanical Clock Sound' : 'Mute Sound'}
-            className="rounded-full bg-black/10 dark:bg-white/10 p-2 backdrop-blur-md hover:bg-black/20 dark:hover:bg-white/20 transition-all active:scale-95"
+            aria-label={isMuted ? 'Unmute Mechanical Clock Sound' : 'Mute Sound'}
+            className={`rounded-full border p-2 backdrop-blur-md transition-all active:scale-95 ${currentStyle.headerControlBg}`}
           >
             {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4 text-emerald-400" />}
           </button>
@@ -252,7 +256,8 @@ export const MinimalClockUI: React.FC<MinimalClockUIProps> = ({
             type="button"
             onClick={() => setIsFullScreen(!isFullScreen)}
             title={isFullScreen ? 'Exit Full Screen' : 'Full Screen Immersive'}
-            className="rounded-full bg-black/10 dark:bg-white/10 p-2 backdrop-blur-md hover:bg-black/20 dark:hover:bg-white/20 transition-all active:scale-95"
+            aria-label={isFullScreen ? 'Exit Full Screen' : 'Full Screen Immersive'}
+            className={`rounded-full border p-2 backdrop-blur-md transition-all active:scale-95 ${currentStyle.headerControlBg}`}
           >
             {isFullScreen ? <Minimize2 className="h-4 w-4" /> : <Maximize2 className="h-4 w-4" />}
           </button>
